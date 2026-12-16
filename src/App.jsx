@@ -107,6 +107,8 @@ const UI = {
     openPlan:"Open plan", planAgain:"Plan again", open:"Open", list:"List", replan:"Re-plan", plan:"Plan",
     confirm:"Confirm", cancel:"Cancel", weekDeleted:"Week deleted",
     alreadyPlanned:"Already planned — open or plan again", notPlanned:"Not planned yet",
+    sampleWeekLabel:"Example week - yours is built around your tastes, household and budget:",
+    sampleMeals:["Mon - Lemon herb chicken","Tue - Veggie curry","Wed - Salmon traybake","+ 4 more days"],
     shoppingList:"Shopping list",
     yourPlanReady:"Your plan", yourPlanReadyEm:"is ready.",
     replanBtn:"↻ Re-plan",
@@ -2553,6 +2555,14 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
           <div className="cw-eyebrow">{t("thisWeek")}</div>
           <div className="cw-range">{wLabel(ck)}</div>
           <div className="cw-status">{cwd ? t("alreadyPlanned") : t("notPlanned")}</div>
+          {!cwd && (
+            <>
+              <div className="cw-status" style={{ marginBottom: 8 }}>{t("sampleWeekLabel")}</div>
+              <div className="cw-meal-pills">
+                {(t("sampleMeals") || []).map((n, i) => <span key={i} className="cw-pill">{n}</span>)}
+              </div>
+            </>
+          )}
           {cwSample.length > 0 && (
             <div className="cw-meal-pills">
               {cwSample.map((n, i) => <span key={i} className="cw-pill">{n}</span>)}
