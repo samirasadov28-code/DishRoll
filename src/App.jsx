@@ -103,6 +103,7 @@ const UI = {
     home:"← Home", back:"← Back", continue:"Continue →", planMyWeek:"Plan my week",
     calendar:"← Calendar", autoSaved:"Auto-saved",
     thisWeek:"This week", yourWeeks:"Your weeks", saved:"Saved", upcoming:"Upcoming",
+    savedHere:"Plans, recipes and ticked shopping lists are saved in this browser on this device - reopen DishRoll here to find them. Clearing browser data removes them.",
     tapToPlan:"Tap to plan", planAhead:"Plan ahead · skip impulse buys",
     openPlan:"Open plan", planAgain:"Plan again", open:"Open", list:"List", replan:"Re-plan", plan:"Plan",
     confirm:"Confirm", cancel:"Cancel", weekDeleted:"Week deleted",
@@ -2615,6 +2616,8 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
             );
           })}
         </div>
+
+        <div style={{ fontSize: 12, color: "#8a9a7a", lineHeight: 1.5, margin: "-16px 0 24px" }}>{t("savedHere")}</div>
 
         {/* Discover more products */}
         <a
