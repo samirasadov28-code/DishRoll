@@ -2414,9 +2414,9 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
             {isSel && <span className="meal-pill-item green">✓ In basket</span>}
           </div>
           <div className="meal-card-actions" onClick={e=>e.stopPropagation()}>
-            <button className="meal-action-btn" title={isFav?"Remove favourite":"Add favourite"} onClick={onFav}>{isFav?"⭐":"☆"}</button>
-            <button className="meal-action-btn" title="View recipe" onClick={onRecipe}>📖</button>
-            <button className="meal-action-btn" title="Swap meal" onClick={onSwap}>↻</button>
+            <button className="meal-action-btn" title={isFav?"Remove favourite":"Add favourite"} aria-label={isFav?"Remove favourite":"Add favourite"} aria-pressed={isFav} onClick={onFav}>{isFav?"⭐":"☆"}</button>
+            <button className="meal-action-btn" title="View recipe" aria-label="View recipe" onClick={onRecipe}>📖</button>
+            <button className="meal-action-btn" title="Swap meal" aria-label="Swap meal" onClick={onSwap}>↻</button>
           </div>
         </div>
       </div>
@@ -2463,7 +2463,7 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
             {kSel && <span className="meal-pill-item green">✓ In basket</span>}
           </div>
           <div className="meal-card-actions" onClick={e=>e.stopPropagation()}>
-            <button className="meal-action-btn" onClick={e=>{ e.stopPropagation(); onRecipe(); }}>📖</button>
+            <button className="meal-action-btn" title="View kids recipe" aria-label="View kids recipe" onClick={e=>{ e.stopPropagation(); onRecipe(); }}>📖</button>
           </div>
         </div>
       </div>
@@ -2590,7 +2590,7 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
               <div key={key} className={cls} onClick={() => d && !isF && cdel !== key && openPlan(key)}>
                 {isC && <span className="wk-badge now">{t("thisWeek")}</span>}
                 {!isC && d && <span className="wk-badge saved">{t("saved")}</span>}
-                {d && cdel !== key && <button className="wk-del" onClick={e => { e.stopPropagation(); setCdel(key); }} title="Delete week">✕</button>}
+                {d && cdel !== key && <button className="wk-del" onClick={e => { e.stopPropagation(); setCdel(key); }} title="Delete week" aria-label="Delete week">✕</button>}
                 <div className="wk-dot" />
                 <div className="wk-lbl">{isF ? t("upcoming") : isC ? "Current" : new Date(key + "T00:00:00").toLocaleDateString("en-IE", { month: "short", year: "numeric" })}</div>
                 <div className="wk-dates">
@@ -2732,7 +2732,7 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
                 {isKids && <div style={{ fontSize: 11, fontWeight: 700, color: "#2a7a2a", textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 3 }}>👧 Kids recipe</div>}
                 <div className="recipe-name">{meal.name}</div>
               </div>
-              <button className="recipe-close" onClick={() => setRecipe(null)}>×</button>
+              <button className="recipe-close" aria-label="Close recipe" onClick={() => setRecipe(null)}>×</button>
             </div>
             <div className="recipe-pills">
               {prepTime && <span className="recipe-pill">🥄 Prep {prepTime}</span>}
@@ -3246,7 +3246,7 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
                 {prefs.cuisines.filter(c => !CUISINES.includes(c)).map(c => (
                   <div key={c} className="chip sel" style={{display:"inline-flex",alignItems:"center",gap:6}}>
                     {c}
-                    <button onClick={() => sp("cuisines", prefs.cuisines.filter(x => x !== c))} style={{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.7)",fontSize:14,lineHeight:1,padding:"0 1px"}}>×</button>
+                    <button aria-label={`Remove ${c}`} onClick={() => sp("cuisines", prefs.cuisines.filter(x => x !== c))} style={{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.7)",fontSize:14,lineHeight:1,padding:"0 1px"}}>×</button>
                   </div>
                 ))}
               </div>
@@ -3312,7 +3312,7 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
                   <input className="inp" placeholder={t("favPlaceholder")} value={prefs.favInput} onChange={e => sp("favInput", e.target.value)} onKeyDown={e => e.key === "Enter" && addFavMeal()} style={{ flex: 1 }} />
                   <button className="btn btn-ghost btn-sm" onClick={addFavMeal}>{t("add")}</button>
                 </div>
-                <div className="chip-group">{prefs.favMeals.map((m, i) => <div key={i} className="tag">{m}<button onClick={() => sp("favMeals", prefs.favMeals.filter((_, j) => j !== i))}>×</button></div>)}</div>
+                <div className="chip-group">{prefs.favMeals.map((m, i) => <div key={i} className="tag">{m}<button aria-label={`Remove ${m}`} onClick={() => sp("favMeals", prefs.favMeals.filter((_, j) => j !== i))}>×</button></div>)}</div>
               </div>
               <div className="nav-row"><button className="btn btn-ghost" onClick={() => setStep("dietary")}>{t("back")}</button><button className="btn btn-primary" onClick={() => setStep("budget")}>{t("continue")}</button></div>
             </div>
@@ -3352,17 +3352,17 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
                   <div className="people-box">
                     <div className="people-lbl">{t("adults")}</div>
                     <div className="ctr">
-                      <button className="ctr-btn" onClick={() => prefs.adults > 1 && sp("adults", prefs.adults - 1)} disabled={prefs.adults <= 1}>−</button>
+                      <button className="ctr-btn" aria-label="Fewer adults" onClick={() => prefs.adults > 1 && sp("adults", prefs.adults - 1)} disabled={prefs.adults <= 1}>−</button>
                       <div className="ctr-num">{prefs.adults}</div>
-                      <button className="ctr-btn" onClick={() => prefs.adults < 10 && sp("adults", prefs.adults + 1)}>+</button>
+                      <button className="ctr-btn" aria-label="More adults" onClick={() => prefs.adults < 10 && sp("adults", prefs.adults + 1)}>+</button>
                     </div>
                   </div>
                   <div className="people-box">
                     <div className="people-lbl">{t("kids")}</div>
                     <div className="ctr">
-                      <button className="ctr-btn" onClick={() => prefs.kids > 0 && sp("kids", prefs.kids - 1)} disabled={prefs.kids <= 0}>−</button>
+                      <button className="ctr-btn" aria-label="Fewer kids" onClick={() => prefs.kids > 0 && sp("kids", prefs.kids - 1)} disabled={prefs.kids <= 0}>−</button>
                       <div className="ctr-num">{prefs.kids}</div>
-                      <button className="ctr-btn" onClick={() => prefs.kids < 8 && sp("kids", prefs.kids + 1)}>+</button>
+                      <button className="ctr-btn" aria-label="More kids" onClick={() => prefs.kids < 8 && sp("kids", prefs.kids + 1)}>+</button>
                     </div>
                   </div>
                 </div>
@@ -3527,14 +3527,14 @@ Return ONLY JSON:{"steps":["Step 1: [action] — [exact qty, temp °C if applica
 
         {/* Chat widget — bottom right (inline to keep input focused across re-renders) */}
         {step !== "privacy" && <>
-          <button className="chat-fab" style={{ bottom: fabBottom }} onClick={() => setChatOpen(o => !o)} aria-label="Chat with culinary assistant">
+          <button className="chat-fab" style={{ bottom: fabBottom }} onClick={() => setChatOpen(o => !o)} aria-label="Chat with culinary assistant" aria-expanded={chatOpen}>
             {chatOpen ? "✕" : "💬"}
           </button>
           {chatOpen && (
             <div className="chat-panel" style={{ bottom: chatPanelBottom }}>
               <div className="chat-hdr">
                 <div className="chat-hdr-title">🍽️ DishRoll Assistant</div>
-                <button className="chat-hdr-close" onClick={() => setChatOpen(false)}>✕</button>
+                <button className="chat-hdr-close" aria-label="Close chat" onClick={() => setChatOpen(false)}>✕</button>
               </div>
               <div className="chat-msgs">
                 <div className="chat-bubble ai">{chatGreeting}</div>
